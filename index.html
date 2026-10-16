@@ -1,0 +1,971 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1e3d">
+  <title>علی باورچی — فیزیک‌دان داده و مهندس یادگیری ماشین</title>
+  <meta name="description" content="علی باورچی، فیزیک‌دان داده و مهندس یادگیری ماشین؛ کار در حوزهٔ یادگیری ماشین علمی، فیزیک انرژی‌های بالا، داده‌های آشکارساز و پیش‌بینی سری‌های زمانی.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="علی باورچی — فیزیک‌دان داده و مهندس یادگیری ماشین">
+  <meta property="og:description" content="یادگیری ماشین علمی، فیزیک انرژی‌های بالا، و مدل‌های داده‌محورِ قابل اعتماد.">
+  <link rel="icon" href="Ali_logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================================
+       پالت رنگ: لاجورد، فیروزه، طلا، شیری گرم
+       ============================================================ */
+    :root {
+      color-scheme: dark;
+      --bg: #061428;                /* لاجورد شبانه */
+      --bg-soft: #0a1e3d;           /* آبی پارسی */
+      --panel: #0e2444;
+      --panel-hover: #123055;
+      --line: rgba(217, 177, 76, .18);
+      --line-strong: rgba(78, 201, 192, .4);
+      --gold: #d9b14c;
+      --gold-light: #f0d78a;
+      --gold-soft: rgba(217, 177, 76, .12);
+      --turquoise: #4ec9c0;
+      --turquoise-light: #7fe3db;
+      --turquoise-soft: rgba(78, 201, 192, .1);
+      --text: #f4ecdc;              /* شیری گرم */
+      --muted: #a8b6cd;
+      --subtle: #6e82a0;
+      --radius: 20px;
+      --radius-sm: 13px;
+      --max-width: 1160px;
+      --nav-height: 78px;
+      --ease: cubic-bezier(.2,.7,.2,1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-height) + 20px); }
+    body {
+      min-width: 320px; margin: 0; color: var(--text); background: var(--bg);
+      font: 16px/1.85 "Vazirmatn", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    }
+
+    /* ============================================================
+       پس‌زمینه: لاجورد + هالهٔ فیروزه‌ای + نقش کاشی هشت‌پر
+       ============================================================ */
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -3; pointer-events: none;
+      background:
+        radial-gradient(ellipse at 88% 0%, rgba(78, 201, 192, .14), transparent 38%),
+        radial-gradient(ellipse at 10% 14%, rgba(217, 177, 76, .09), transparent 40%),
+        radial-gradient(ellipse at 50% 100%, rgba(78, 201, 192, .07), transparent 55%),
+        linear-gradient(180deg, #061428 0%, #0a1e3d 45%, #061428 100%);
+    }
+    /* نقش کاشی: ستارهٔ هشت‌پر در زمینهٔ بسیار کم‌رنگ */
+    body::after {
+      content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+      opacity: .28;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%23d9b14c' stroke-width='0.7'%3E%3Cpath d='M70 22 L77 50 L105 43 L98 70 L126 77 L98 84 L105 112 L77 105 L70 133 L63 105 L35 112 L42 84 L14 77 L42 70 L35 43 L63 50 Z' opacity='0.42'/%3E%3Cpath d='M70 42 L74 62 L94 66 L74 70 L70 90 L66 70 L46 66 L66 62 Z' opacity='0.28'/%3E%3Ccircle cx='70' cy='66' r='2.4' opacity='0.4'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 140px 140px;
+      mask-image: linear-gradient(to bottom, black, transparent 92%);
+      -webkit-mask-image: linear-gradient(to bottom, black, transparent 92%);
+    }
+
+    img, svg { display: block; }
+    img { max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    h1, h2, h3, h4, p { margin-top: 0; }
+    h1, h2, h3, h4 { font-family: "Vazirmatn", "Segoe UI", sans-serif; line-height: 1.4; letter-spacing: -.01em; font-weight: 700; }
+    p { color: var(--muted); }
+    ::selection { color: #061428; background: var(--turquoise); }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+    .skip-link { position: fixed; top: 8px; right: 8px; z-index: 2000; padding: 10px 14px; color: #061428; background: var(--turquoise); border-radius: 8px; transform: translateY(-150%); }
+    .skip-link:focus { transform: translateY(0); }
+    .wrap { width: min(var(--max-width), calc(100% - 48px)); margin-inline: auto; }
+    .progress { position: fixed; inset: 0 auto auto 0; z-index: 1200; width: 0; height: 3px; background: linear-gradient(90deg, var(--gold), var(--turquoise), var(--gold-light)); box-shadow: 0 0 12px rgba(217,177,76,.5); }
+
+    /* ============================================================
+       ناوبری
+       ============================================================ */
+    .site-header { position: fixed; top: 0; inset-inline: 0; z-index: 1000; border-bottom: 1px solid transparent; transition: background .25s ease, border-color .25s ease; }
+    .site-header.scrolled { background: rgba(6, 20, 40, .9); border-bottom-color: var(--line); backdrop-filter: blur(18px); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: var(--nav-height); }
+    .brand { display: inline-flex; align-items: center; gap: 12px; min-width: 200px; }
+    .brand img { width: 44px; height: 44px; object-fit: contain; filter: drop-shadow(0 0 14px rgba(217,177,76,.35)); }
+    .brand-copy { display: grid; line-height: 1.3; }
+    .brand-name { font: 700 15px "Vazirmatn", sans-serif; letter-spacing: -.01em; }
+    .brand-role { margin-top: 3px; color: var(--subtle); font-size: 10.5px; letter-spacing: .06em; }
+    .nav-links { display: flex; align-items: center; gap: 2px; }
+    .nav-links a { padding: 9px 13px; border-radius: 999px; color: var(--muted); font-size: 13px; font-weight: 600; transition: color .2s ease, background .2s ease; }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); background: rgba(255,255,255,.06); }
+    .nav-links a.active { box-shadow: inset 0 -2px 0 var(--turquoise); }
+    .nav-links a.nav-contact { color: #061428; background: var(--gold); padding-inline: 18px; box-shadow: 0 6px 20px rgba(217,177,76,.28); }
+    .nav-links a.nav-contact:hover { background: var(--gold-light); }
+    .menu-toggle { display: none; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 12px; color: var(--text); background: var(--panel); cursor: pointer; }
+    .menu-toggle svg { width: 21px; height: 21px; }
+
+    /* ============================================================
+       بخش‌های عمومی
+       ============================================================ */
+    main { overflow: clip; }
+    section { position: relative; padding: 98px 0; }
+    .section-head { max-width: 720px; margin-bottom: 40px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .eyebrow .star { width: 14px; height: 14px; color: var(--gold); flex: none; }
+    .eyebrow::after { content: ""; width: 26px; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); }
+    .section-title { margin-bottom: 16px; font-size: clamp(1.9rem, 3.8vw, 2.9rem); line-height: 1.25; font-weight: 800; letter-spacing: -.02em; }
+    .section-intro { max-width: 640px; margin-bottom: 0; font-size: 15.5px; }
+    .accent { color: var(--turquoise); }
+    .gold-accent { color: var(--gold-light); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 12px 22px; border: 1px solid transparent; border-radius: 999px; font-size: 14px; font-weight: 700; transition: transform .2s var(--ease), border-color .2s ease, background .2s ease, box-shadow .2s ease; cursor: pointer; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { color: #061428; background: linear-gradient(120deg, var(--gold) 0%, var(--gold-light) 100%); box-shadow: 0 10px 32px rgba(217, 177, 76, .22); }
+    .btn-primary:hover { box-shadow: 0 16px 40px rgba(217, 177, 76, .35); }
+    .btn-secondary { color: var(--text); border-color: var(--line); background: rgba(255,255,255,.025); }
+    .btn-secondary:hover { border-color: var(--line-strong); background: var(--turquoise-soft); }
+    .btn svg { width: 16px; height: 16px; flex: none; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { display: inline-flex; align-items: center; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; color: #c9d6e6; background: rgba(255,255,255,.025); font-size: 12.5px; line-height: 1.4; transition: color .2s, border-color .2s, background .2s; }
+    .chip:hover { color: var(--gold-light); border-color: rgba(217,177,76,.4); background: var(--gold-soft); }
+
+    /* ============================================================
+       قهرمان — طاق پارسی
+       ============================================================ */
+    .hero { display: flex; align-items: center; min-height: min(840px, 100svh); padding: calc(var(--nav-height) + 70px) 0 64px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr); align-items: center; gap: clamp(36px, 6vw, 82px); }
+    .hero-kicker { display: flex; align-items: center; gap: 10px; width: fit-content; margin-bottom: 24px; padding: 8px 16px 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--gold-soft); color: var(--gold-light); font-size: 12px; font-weight: 700; letter-spacing: .02em; }
+    .status-dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--turquoise); box-shadow: 0 0 0 5px rgba(78,201,192,.14); }
+    .status-dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid var(--turquoise); opacity: .5; animation: pulse-fa 2.4s ease-out infinite; }
+    @keyframes pulse-fa { 0% { transform: scale(.6); opacity: .8; } 100% { transform: scale(1.7); opacity: 0; } }
+    .hero h1 { margin-bottom: 14px; font-size: clamp(2.7rem, 6vw, 5.2rem); font-weight: 800; line-height: 1.05; letter-spacing: -.03em; }
+    .hero h1 span { display: block; background: linear-gradient(115deg, var(--gold-light) 0%, var(--gold) 45%, var(--turquoise-light) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-title { margin-bottom: 22px; color: #d7e3f0; font-size: clamp(1rem, 1.9vw, 1.25rem); font-weight: 500; }
+    .hero-title b { color: var(--turquoise); font-weight: 700; }
+    .hero-summary { max-width: 620px; margin-bottom: 30px; font-size: 16px; line-height: 1.9; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
+    .social-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .social-link { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 10px; color: var(--muted); font-size: 12.5px; font-weight: 600; transition: color .2s, background .2s, transform .2s; }
+    .social-link:hover { color: var(--turquoise); background: rgba(78,201,192,.08); transform: translateY(-2px); }
+    .social-link svg { width: 16px; height: 16px; }
+
+    /* هنر قهرمان — طاق پارسی */
+    .hero-art { position: relative; display: grid; place-items: center; min-height: 420px; }
+    .art-glow { position: absolute; width: 88%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(78,201,192,.18), rgba(217,177,76,.08) 45%, transparent 72%); filter: blur(14px); }
+    .art-orbit { position: absolute; width: 100%; max-width: 420px; aspect-ratio: 1; border: 1px solid rgba(217,177,76,.2); border-radius: 50%; }
+    .art-orbit::before { content: ""; position: absolute; inset: 12%; border: 1px dashed rgba(78,201,192,.24); border-radius: 50%; }
+    .art-orbit::after { content: ""; position: absolute; inset: 26%; border: 1px solid rgba(217,177,76,.22); border-radius: 50%; }
+    .arch-frame { position: relative; width: min(72%, 300px); aspect-ratio: 3 / 4; }
+    .arch-frame svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .arch-frame img { position: absolute; inset: 14% 12% 16%; width: 76%; height: 70%; object-fit: contain; filter: drop-shadow(0 22px 44px rgba(0,0,0,.55)) drop-shadow(0 0 32px rgba(217,177,76,.25)); }
+    .arch-shape { animation: archFloat 7s ease-in-out infinite; }
+    @keyframes archFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .float-label { position: absolute; display: flex; align-items: center; gap: 9px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: rgba(10,30,61,.92); box-shadow: 0 14px 34px rgba(0,0,0,.3); color: #dbe7f3; font-size: 12px; font-weight: 600; backdrop-filter: blur(10px); }
+    .float-label svg { width: 17px; height: 17px; color: var(--turquoise); }
+    .float-one { top: 12%; inset-inline-end: -2%; }
+    .float-two { bottom: 16%; inset-inline-start: -2%; }
+
+    /* نوار همکاری‌ها — با ستاره‌های هشت‌پر */
+    .signal-strip { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 44px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: linear-gradient(135deg, rgba(217,177,76,.05), rgba(78,201,192,.04)); }
+    .signal { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 18px 22px; position: relative; }
+    .signal + .signal { border-inline-start: 1px solid var(--line); }
+    .signal::before { content: ""; position: absolute; top: 50%; inset-inline-end: 14px; transform: translateY(-50%); width: 18px; height: 18px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d9b14c' stroke-width='1.2' opacity='0.5'%3E%3Cpath d='M12 2 L14.5 9 L21 6 L19 12.5 L24 15 L17 17 L19 23.5 L12.5 21 L12 26 L11.5 21 L5 23.5 L7 17 L0 15 L5 12.5 L3 6 L9.5 9 Z'/%3E%3C/svg%3E"); background-size: contain; background-repeat: no-repeat; }
+    .signal strong { font: 700 15px "Vazirmatn", sans-serif; color: var(--gold-light); }
+    .signal span { color: var(--subtle); font-size: 12px; }
+
+    /* ============================================================
+       درباره
+       ============================================================ */
+    .about-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(300px, .95fr); gap: 52px; align-items: start; }
+    .prose p { margin-bottom: 18px; font-size: 15.5px; line-height: 1.95; }
+    .prose strong { color: var(--text); font-weight: 700; }
+    .prose .gold-mark { color: var(--gold-light); font-weight: 600; }
+    .profile-points { display: grid; gap: 12px; }
+    .profile-point { display: grid; grid-template-columns: 46px 1fr; gap: 15px; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: linear-gradient(150deg, rgba(255,255,255,.04), rgba(255,255,255,.012)); transition: border-color .25s, transform .25s var(--ease); }
+    .profile-point:hover { border-color: rgba(217,177,76,.35); transform: translateX(-4px); }
+    .point-icon { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid rgba(78,201,192,.24); border-radius: 12px; color: var(--turquoise); background: var(--turquoise-soft); }
+    .point-icon svg { width: 21px; height: 21px; }
+    .profile-point h3 { margin: 4px 0 6px; font-size: 15.5px; font-weight: 700; }
+    .profile-point p { margin: 0; font-size: 13.5px; line-height: 1.75; }
+
+    /* ============================================================
+       مهارت‌ها
+       ============================================================ */
+    .skills-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .skill-card { position: relative; padding: 26px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(150deg, rgba(255,255,255,.045), rgba(255,255,255,.012)); overflow: hidden; transition: border-color .25s, transform .25s var(--ease); }
+    .skill-card::before { content: ""; position: absolute; top: -30px; inset-inline-end: -30px; width: 100px; height: 100px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d9b14c' stroke-width='0.6' opacity='0.16'%3E%3Cpath d='M12 2 L14.5 9 L21 6 L19 12.5 L24 15 L17 17 L19 23.5 L12.5 21 L12 26 L11.5 21 L5 23.5 L7 17 L0 15 L5 12.5 L3 6 L9.5 9 Z'/%3E%3C/svg%3E"); background-size: contain; background-repeat: no-repeat; pointer-events: none; }
+    .skill-card:hover { border-color: rgba(217,177,76,.4); transform: translateY(-4px); }
+    .skill-head { display: flex; align-items: center; gap: 13px; margin-bottom: 18px; position: relative; }
+    .skill-icon { display: grid; place-items: center; width: 42px; height: 42px; flex: none; border-radius: 12px; color: var(--turquoise); background: var(--turquoise-soft); border: 1px solid rgba(78,201,192,.24); }
+    .skill-card:nth-child(2) .skill-icon { color: var(--gold-light); background: var(--gold-soft); border-color: rgba(217,177,76,.28); }
+    .skill-card:nth-child(3) .skill-icon { color: var(--turquoise-light); background: rgba(127,227,219,.08); border-color: rgba(127,227,219,.2); }
+    .skill-icon svg { width: 20px; height: 20px; }
+    .skill-head h3 { margin: 0; font-size: 16.5px; font-weight: 700; }
+    .skill-card .chip { margin: 0 2px 6px 0; }
+
+    /* ============================================================
+       تجربه — خط زمان راست‌به‌چپ
+       ============================================================ */
+    .timeline { position: relative; display: grid; gap: 18px; padding-inline-start: 30px; }
+    .timeline::before { content: ""; position: absolute; top: 12px; bottom: 24px; inset-inline-start: 8px; width: 2px; background: linear-gradient(180deg, var(--gold) 0%, var(--turquoise) 45%, rgba(217,177,76,.35) 100%); }
+    .job { position: relative; padding: 26px 28px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(150deg, rgba(255,255,255,.045), rgba(255,255,255,.012)); transition: border-color .25s, transform .25s var(--ease); }
+    .job:hover { border-color: rgba(217,177,76,.4); transform: translateX(-4px); }
+    .job::before { content: ""; position: absolute; top: 30px; inset-inline-start: -28px; width: 16px; height: 16px; border: 3px solid var(--bg); border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 2px rgba(217,177,76,.5), 0 0 20px rgba(217,177,76,.4); }
+    .job:nth-child(2)::before { background: var(--turquoise); box-shadow: 0 0 0 2px rgba(78,201,192,.5), 0 0 20px rgba(78,201,192,.4); }
+    .job:nth-child(3)::before { background: var(--gold-light); box-shadow: 0 0 0 2px rgba(240,215,138,.5), 0 0 20px rgba(240,215,138,.4); }
+    .job-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; margin-bottom: 8px; }
+    .job h3 { margin: 0; font-size: 17.5px; font-weight: 700; line-height: 1.5; }
+    .job-date { flex: none; padding: 6px 12px; border: 1px solid rgba(217,177,76,.3); border-radius: 999px; color: var(--gold-light); background: var(--gold-soft); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+    .job-org { margin-bottom: 14px; color: var(--turquoise); font-size: 14px; font-weight: 600; }
+    .job-org span { color: var(--subtle); font-weight: 400; font-size: 13px; }
+    .job ul { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+    .job li { position: relative; padding-inline-start: 20px; color: var(--muted); font-size: 14.2px; line-height: 1.8; }
+    .job li::before { content: ""; position: absolute; inset-inline-start: 2px; top: 11px; width: 8px; height: 8px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='%23d9b14c'%3E%3Cpath d='M6 0 L7.5 4.5 L12 6 L7.5 7.5 L6 12 L4.5 7.5 L0 6 L4.5 4.5 Z'/%3E%3C/svg%3E"); background-size: contain; background-repeat: no-repeat; opacity: .85; }
+
+    /* ============================================================
+       پروژه‌ها
+       ============================================================ */
+    .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+    .project { display: flex; flex-direction: column; min-height: 100%; padding: 26px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(150deg, rgba(255,255,255,.045), rgba(255,255,255,.012)); position: relative; overflow: hidden; transition: transform .22s var(--ease), border-color .22s ease, background .22s ease; }
+    .project::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; background: linear-gradient(90deg, var(--gold), var(--turquoise), var(--gold-light)); transform: scaleX(0); transform-origin: right; transition: transform .4s var(--ease); }
+    .project:hover { transform: translateY(-5px); border-color: rgba(217,177,76,.4); }
+    .project:hover::after { transform: scaleX(1); }
+    .project-meta { display: flex; align-items: center; gap: 9px; margin-bottom: 16px; color: var(--gold); font-size: 11.5px; font-weight: 700; letter-spacing: .08em; }
+    .project-meta::before { content: ""; width: 9px; height: 9px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='%23d9b14c'%3E%3Cpath d='M6 0 L7.5 4.5 L12 6 L7.5 7.5 L6 12 L4.5 7.5 L0 6 L4.5 4.5 Z'/%3E%3C/svg%3E"); background-size: contain; background-repeat: no-repeat; }
+    .project h3 { margin-bottom: 14px; font-size: 18px; font-weight: 700; line-height: 1.45; }
+    .project p { margin-bottom: 14px; font-size: 13.6px; line-height: 1.85; }
+    .project .chips { margin: auto 0 18px; padding-top: 8px; }
+    .project-link { display: inline-flex; align-items: center; gap: 8px; width: fit-content; color: var(--turquoise); font-size: 12.5px; font-weight: 700; overflow-wrap: anywhere; transition: color .2s; }
+    .project-link:hover { color: var(--turquoise-light); }
+    .project-link svg { width: 15px; height: 15px; transition: transform .2s ease; }
+    .project-link:hover svg { transform: translate(2px,-2px); }
+
+    /* ============================================================
+       تحصیلات
+       ============================================================ */
+    .education-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .education-card { position: relative; padding: 26px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(150deg, rgba(255,255,255,.045), rgba(255,255,255,.012)); overflow: hidden; transition: border-color .25s, transform .25s var(--ease); }
+    .education-card::before { content: ""; position: absolute; bottom: -40px; inset-inline-start: -40px; width: 120px; height: 120px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234ec9c0' stroke-width='0.5' opacity='0.14'%3E%3Cpath d='M12 2 L14.5 9 L21 6 L19 12.5 L24 15 L17 17 L19 23.5 L12.5 21 L12 26 L11.5 21 L5 23.5 L7 17 L0 15 L5 12.5 L3 6 L9.5 9 Z'/%3E%3C/svg%3E"); background-size: contain; background-repeat: no-repeat; pointer-events: none; }
+    .education-card:hover { border-color: rgba(217,177,76,.4); transform: translateY(-4px); }
+    .education-date { display: inline-flex; margin-bottom: 18px; padding: 6px 12px; border-radius: 999px; color: var(--gold-light); background: var(--gold-soft); border: 1px solid rgba(217,177,76,.28); font-size: 11.5px; font-weight: 700; }
+    .education-card h3 { margin-bottom: 12px; font-size: 16.5px; font-weight: 700; line-height: 1.5; }
+    .education-school { margin-bottom: 8px; color: var(--turquoise); font-size: 14px; font-weight: 700; }
+    .education-meta { margin-bottom: 0; color: var(--subtle); font-size: 13px; }
+
+    /* ============================================================
+       مقاله
+       ============================================================ */
+    .publication { position: relative; padding: clamp(26px, 4vw, 44px); border: 1px solid rgba(217,177,76,.32); border-radius: var(--radius); background: linear-gradient(115deg, rgba(217,177,76,.09), rgba(78,201,192,.05) 60%, rgba(255,255,255,.02)); overflow: hidden; }
+    .publication::after { content: ""; position: absolute; width: 280px; height: 280px; inset-inline-start: -110px; top: -140px; border-radius: 50%; background: radial-gradient(circle, rgba(217,177,76,.2), transparent 70%); pointer-events: none; }
+    .publication::before { content: ""; position: absolute; bottom: -60px; inset-inline-end: -60px; width: 200px; height: 200px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234ec9c0' stroke-width='0.5' opacity='0.2'%3E%3Cpath d='M12 2 L14.5 9 L21 6 L19 12.5 L24 15 L17 17 L19 23.5 L12.5 21 L12 26 L11.5 21 L5 23.5 L7 17 L0 15 L5 12.5 L3 6 L9.5 9 Z'/%3E%3C/svg%3E"); background-size: contain; background-repeat: no-repeat; pointer-events: none; }
+    .publication-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 58px minmax(0,1fr); gap: 24px; align-items: start; }
+    .publication-icon { display: grid; place-items: center; width: 58px; height: 58px; border: 1px solid rgba(217,177,76,.3); border-radius: 16px; color: var(--gold-light); background: var(--gold-soft); }
+    .publication-icon svg { width: 26px; height: 26px; }
+    .publication-journal { margin-bottom: 10px; color: var(--gold); font-size: 11.5px; font-weight: 800; letter-spacing: .1em; }
+    .publication h3 { margin-bottom: 14px; font-size: clamp(1.2rem, 2.4vw, 1.6rem); font-weight: 800; line-height: 1.4; }
+    .publication p { max-width: 780px; margin-bottom: 22px; font-size: 14.5px; line-height: 1.9; }
+
+    /* زبان‌ها */
+    .languages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 44px; }
+    .language { padding: 20px 22px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: rgba(255,255,255,.025); }
+    .language strong { display: block; margin-bottom: 4px; font-size: 15.5px; font-weight: 700; }
+    .language span { color: var(--muted); font-size: 13px; }
+
+    /* ============================================================
+       تماس
+       ============================================================ */
+    .contact-panel { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 40px; padding: clamp(26px, 4vw, 46px); border: 1px solid rgba(217,177,76,.32); border-radius: 24px; background: linear-gradient(125deg, rgba(217,177,76,.08), rgba(78,201,192,.04) 68%, rgba(255,255,255,.02)); position: relative; overflow: hidden; }
+    .contact-panel::before { content: ""; position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M40 10 L44 30 L64 26 L60 40 L74 44 L60 48 L64 62 L44 58 L40 78 L36 58 L16 62 L20 48 L6 44 L20 40 L16 26 L36 30 Z' fill='none' stroke='%23d9b14c' stroke-width='0.4' opacity='0.08'/%3E%3C/svg%3E"); pointer-events: none; }
+    .contact-panel > * { position: relative; z-index: 1; }
+    .contact-panel h2 { margin-bottom: 16px; font-size: clamp(1.9rem, 3.5vw, 2.7rem); font-weight: 800; line-height: 1.3; }
+    .contact-panel p { margin-bottom: 0; font-size: 14.5px; line-height: 1.9; }
+    .contact-items { display: grid; gap: 12px; align-content: center; }
+    .contact-item { display: flex; align-items: center; gap: 14px; min-width: 0; padding: 15px 18px; border: 1px solid var(--line); border-radius: 13px; background: rgba(6,20,40,.35); transition: border-color .2s, background .2s, transform .2s; }
+    a.contact-item:hover { border-color: rgba(78,201,192,.45); background: rgba(78,201,192,.06); transform: translateX(-3px); }
+    .contact-item > svg { width: 20px; height: 20px; flex: none; color: var(--turquoise); }
+    .contact-copy { min-width: 0; }
+    .contact-label { display: block; margin-bottom: 2px; color: var(--subtle); font-size: 11px; font-weight: 700; letter-spacing: .06em; }
+    .contact-value { display: block; color: var(--text); font-size: 13.5px; overflow-wrap: anywhere; direction: ltr; text-align: right; }
+    .contact-item .contact-value.rtl { direction: rtl; text-align: right; }
+
+    /* ============================================================
+       پاورقی
+       ============================================================ */
+    footer { padding: 40px 0 32px; border-top: 1px solid var(--line); background: rgba(2,10,22,.4); position: relative; }
+    footer::before { content: ""; position: absolute; top: -1px; inset-inline: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), var(--turquoise), transparent); opacity: .5; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .footer-brand { display: flex; align-items: center; gap: 12px; }
+    .footer-brand img { width: 38px; height: 38px; object-fit: contain; filter: drop-shadow(0 0 12px rgba(217,177,76,.3)); }
+    .footer-brand span { color: var(--muted); font-size: 12.5px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { color: var(--muted); font-size: 12.5px; transition: color .2s; }
+    .footer-links a:hover { color: var(--gold-light); }
+    .copyright { margin: 22px 0 0; color: var(--subtle); font-size: 11.5px; text-align: center; }
+    .copyright .star { display: inline-block; width: 12px; height: 12px; margin: 0 6px; vertical-align: middle; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='%23d9b14c'%3E%3Cpath d='M6 0 L7.5 4.5 L12 6 L7.5 7.5 L6 12 L4.5 7.5 L0 6 L4.5 4.5 Z'/%3E%3C/svg%3E"); background-size: contain; background-repeat: no-repeat; opacity: .7; }
+
+    /* دکمه بازگشت به بالا */
+    .to-top { position: fixed; inset-inline-start: 22px; bottom: 22px; z-index: 800; display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid rgba(217,177,76,.4); border-radius: 13px; color: var(--gold-light); background: rgba(10,30,61,.9); box-shadow: 0 8px 28px rgba(0,0,0,.3); cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s, visibility .2s, transform .2s; }
+    .to-top.show { opacity: 1; visibility: visible; transform: none; }
+    .to-top:hover { background: rgba(217,177,76,.12); }
+    .to-top svg { width: 19px; height: 19px; }
+
+    /* ============================================================
+       واکنش‌گرایی
+       ============================================================ */
+    @media (max-width: 1000px) {
+      .nav-links a { padding-inline: 10px; font-size: 12.5px; }
+      .brand { min-width: 170px; }
+      .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(240px, .7fr); gap: 30px; }
+      .hero-art { min-height: 350px; }
+      .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .project:last-child { grid-column: 1 / -1; }
+      .education-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .education-card:last-child { grid-column: 1 / -1; }
+    }
+    @media (max-width: 760px) {
+      :root { --nav-height: 70px; }
+      .wrap { width: min(var(--max-width), calc(100% - 36px)); }
+      .menu-toggle { display: inline-flex; }
+      .nav-links { position: absolute; top: calc(var(--nav-height) - 2px); inset-inline: 18px; display: grid; gap: 3px; padding: 12px; border: 1px solid var(--line); border-radius: 16px; background: rgba(6,20,40,.98); box-shadow: 0 22px 60px rgba(0,0,0,.5); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .18s, visibility .18s, transform .18s; }
+      .nav-links.open { opacity: 1; visibility: visible; transform: none; }
+      .nav-links a, .nav-links a.nav-contact { padding: 12px 14px; border-radius: 10px; font-size: 14px; text-align: right; }
+      .nav-links a.active { box-shadow: inset -3px 0 0 var(--turquoise); }
+      section { padding: 76px 0; }
+      .hero { min-height: auto; padding: calc(var(--nav-height) + 44px) 0 56px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+      .hero-copy { order: 2; }
+      .hero-art { order: 1; min-height: 300px; }
+      .art-orbit { width: 280px; }
+      .arch-frame { width: 190px; }
+      .float-one { top: 10%; inset-inline-end: 6%; }
+      .float-two { bottom: 10%; inset-inline-start: 6%; }
+      .hero h1 { font-size: clamp(2.5rem, 11vw, 4rem); }
+      .hero-summary { font-size: 15px; }
+      .signal-strip { margin-top: 32px; }
+      .signal { padding: 15px 18px; }
+      .signal strong { font-size: 13px; }
+      .signal span { font-size: 11px; }
+      .about-grid { grid-template-columns: 1fr; gap: 24px; }
+      .profile-points { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .job { padding: 22px 20px; }
+      .job-top { flex-direction: column; gap: 9px; }
+      .job-date { order: -1; }
+      .timeline { padding-inline-start: 24px; }
+      .job::before { inset-inline-start: -23px; width: 14px; height: 14px; }
+      .project-grid { grid-template-columns: 1fr; }
+      .project:last-child { grid-column: auto; }
+      .education-grid { grid-template-columns: 1fr; }
+      .education-card:last-child { grid-column: auto; }
+      .contact-panel { grid-template-columns: 1fr; gap: 26px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 460px) {
+      .brand-role { display: none; }
+      .brand img { width: 38px; height: 38px; }
+      .brand { min-width: 0; }
+      .hero-actions { display: grid; grid-template-columns: 1fr; }
+      .hero-actions .btn { width: 100%; }
+      .social-links { gap: 4px; }
+      .social-link { padding-inline: 8px; }
+      .signal-strip { grid-template-columns: 1fr; }
+      .signal + .signal { border-inline-start: 0; border-top: 1px solid var(--line); }
+      .signal::before { display: none; }
+      .publication-inner { grid-template-columns: 1fr; gap: 16px; }
+      .languages { grid-template-columns: 1fr; margin-top: 30px; }
+      .section-title { font-size: 1.85rem; }
+      .to-top { inset-inline-start: 14px; bottom: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">پرش به محتوا</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       سربرگ و ناوبری
+       ============================================================ -->
+  <header class="site-header" id="siteHeader">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#home" aria-label="علی باورچی — خانه">
+        <img src="Ali_logo.png" alt="" width="44" height="44">
+        <span class="brand-copy">
+          <span class="brand-name">علی باورچی</span>
+          <span class="brand-role">فیزیک‌دان داده · مهندس یادگیری ماشین</span>
+        </span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="ناوبری اصلی">
+        <a href="#about">درباره من</a>
+        <a href="#skills">مهارت‌ها</a>
+        <a href="#experience">تجربه‌ها</a>
+        <a href="#projects">پروژه‌ها</a>
+        <a href="#education">تحصیلات</a>
+        <a href="#publication">پژوهش</a>
+        <a class="nav-contact" href="#contact">تماس</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="باز کردن منو" aria-controls="navLinks" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============================================================
+         قهرمان
+         ============================================================ -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="hero-kicker"><span class="status-dot" aria-hidden="true"></span> آمادهٔ همکاری در حوزهٔ یادگیری ماشین و علم داده</div>
+            <h1 id="hero-title">علی <span>باورچی</span></h1>
+            <p class="hero-title"><b>فیزیک‌دان داده</b> · مهندس یادگیری ماشین · دانشمند داده</p>
+            <p class="hero-summary">خطوط پردازش یادگیری عمیق و مدل‌سازی آماری می‌سازم که داده‌های علمی پیچیده و چندبُعدی را به نتایجی قابل اعتماد و تفسیرپذیر تبدیل می‌کنند؛ از سیگنال‌های آشکارساز ذرات تا پیش‌بینی چندافقی سری‌های زمانی.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#projects">مشاهدهٔ پروژه‌های منتخب <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <a class="btn btn-secondary" href="mailto:ali.bavarchee@cern.ch">تماس با من <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+            <div class="social-links" aria-label="نمایه‌های حرفه‌ای">
+              <a class="social-link" href="https://github.com/AliBavarchee" target="_blank" rel="noopener noreferrer" aria-label="گیت‌هاب">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.3 11.3 0 0 0-3.58 22.02c.57.1.78-.25.78-.55v-2.1c-3.17.69-3.84-1.35-3.84-1.35-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.67 1.24 3.32.95.1-.74.4-1.25.73-1.54-2.53-.29-5.19-1.27-5.19-5.65 0-1.25.45-2.27 1.18-3.07-.12-.3-.51-1.46.11-3.04 0 0 .96-.31 3.12 1.17a10.86 10.86 0 0 1 5.68 0c2.17-1.48 3.12-1.17 3.12-1.17.62 1.58.23 2.74.12 3.04.73.8 1.17 1.82 1.17 3.07 0 4.39-2.66 5.36-5.2 5.64.41.36.77 1.05.77 2.12v3.12c0 .3.21.66.79.55A11.3 11.3 0 0 0 12 .7Z"/></svg>گیت‌هاب</a>
+              <a class="social-link" href="https://linkedin.com/in/ali-bavarchee" target="_blank" rel="noopener noreferrer" aria-label="لینکدین">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>لینکدین</a>
+              <a class="social-link" href="https://orcid.org/0000-0001-7880-4525" target="_blank" rel="noopener noreferrer" aria-label="اورسید">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0ZM7.37 18.2H5.7V8.03h1.67V18.2ZM6.53 6.9a1.03 1.03 0 1 1 0-2.06 1.03 1.03 0 0 1 0 2.06Zm12.4 11.3h-1.67v-4.95c0-1.18-.02-2.7-1.64-2.7-1.65 0-1.9 1.29-1.9 2.62v5.03h-1.67V8.03h1.6v1.39h.03c.22-.42.77-1.18 1.7-1.18 1.83 0 3.55 1.2 3.55 3.77v6.19Z"/></svg>اورسید</a>
+              <a class="social-link" href="https://inspirehep.net/authors/3199823" target="_blank" rel="noopener noreferrer" aria-label="این‌سپایر-هپ">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18" stroke-linecap="round"/></svg>INSPIRE-HEP</a>
+            </div>
+          </div>
+
+          <!-- طاق پارسی دور نشان -->
+          <div class="hero-art" aria-label="نشان شخصی">
+            <div class="art-glow"></div>
+            <div class="art-orbit"></div>
+            <div class="arch-frame">
+              <svg class="arch-shape" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                <defs>
+                  <linearGradient id="archGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="rgba(78,201,192,.18)"/>
+                    <stop offset="60%" stop-color="rgba(217,177,76,.1)"/>
+                    <stop offset="100%" stop-color="rgba(78,201,192,.05)"/>
+                  </linearGradient>
+                  <linearGradient id="archStroke" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#d9b14c"/>
+                    <stop offset="50%" stop-color="#4ec9c0"/>
+                    <stop offset="100%" stop-color="#d9b14c"/>
+                  </linearGradient>
+                </defs>
+                <!-- طاق بیرونی -->
+                <path d="M 10 390 L 10 160 Q 10 60, 150 8 Q 290 60, 290 160 L 290 390 Z"
+                      fill="url(#archGrad)"
+                      stroke="url(#archStroke)"
+                      stroke-width="1.6"
+                      opacity="0.95"/>
+                <!-- خط تزئینی درونی -->
+                <path d="M 22 380 L 22 166 Q 22 76, 150 26 Q 278 76, 278 166 L 278 380"
+                      fill="none"
+                      stroke="rgba(217,177,76,.35)"
+                      stroke-width="1"
+                      stroke-dasharray="3 5"/>
+                <!-- ستارهٔ هشت‌پر بالای طاق -->
+                <path d="M 150 0 L 153 6 L 160 8 L 153 11 L 150 18 L 147 11 L 140 8 L 147 6 Z"
+                      fill="rgba(78,201,192,.6)"/>
+                <!-- ستاره‌های کوچک پایین طاق -->
+                <path d="M 55 380 L 57 384 L 62 386 L 57 388 L 55 392 L 53 388 L 48 386 L 53 384 Z"
+                      fill="rgba(217,177,76,.5)"/>
+                <path d="M 245 380 L 247 384 L 252 386 L 247 388 L 245 392 L 243 388 L 238 386 L 243 384 Z"
+                      fill="rgba(217,177,76,.5)"/>
+              </svg>
+              <img src="Ali_logo.png" alt="نشان شخصی علی باورچی" width="300" height="400">
+            </div>
+            <div class="float-label float-one">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.8 12h16.4M12 3.5c2.8 2.7 2.8 14.3 0 17M12 3.5c-2.8 2.7-2.8 14.3 0 17"/></svg>
+              داده‌های علمی
+            </div>
+            <div class="float-label float-two">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19V5M4 19h17M7 15l4-5 3 2 5-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              سامانه‌های یادگیری
+            </div>
+          </div>
+        </div>
+
+        <!-- نوار همکاری‌های علمی -->
+        <div class="signal-strip" aria-label="همکاری‌های علمی">
+          <div class="signal"><strong>LHCb</strong><span>بازسازی و شناسایی ذرات</span></div>
+          <div class="signal"><strong>Belle II</strong><span>رصدپذیرهای آشکارساز و طبقه‌بندی</span></div>
+          <div class="signal"><strong>ICARUS</strong><span>طبقه‌بندی رخدادهای نوترینو</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         درباره
+         ============================================================ -->
+    <section id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">
+            <svg class="star" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0 L7.5 4.5 L12 6 L7.5 7.5 L6 12 L4.5 7.5 L0 6 L4.5 4.5 Z"/></svg>
+            نمایهٔ حرفه‌ای
+          </div>
+          <h2 class="section-title" id="about-title">دقتِ فیزیک.<br><span class="accent">یادگیری ماشینِ کاربردی.</span></h2>
+          <p class="section-intro">رویکردی پژوهش‌بنیان برای ساخت مدل‌هایی که اندازه‌پذیر، تفسیرپذیر و قابل اعتماد باشند.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="prose">
+            <p>من <strong>متخصص یادگیری ماشین و علم داده</strong> با کارشناسی ارشد فیزیک داده هستم و تجربهٔ توسعهٔ راهکارهای یادگیری ماشین برای داده‌های علمی پیچیده و چندبُعدی را دارم.</p>
+            <p>کار من گسترهٔ <span class="gold-mark">یادگیری بانظارت، یادگیری عمیق، مهندسی ویژگی، طبقه‌بندی، پیش‌بینی سری‌های زمانی، تحلیل آماری و محاسبات علمی</span> را در بر می‌گیرد؛ از جمله همکاری با آزمایش‌های بزرگ فیزیک ذرات.</p>
+            <p>با پایتون، PyTorch، TensorFlow/Keras، scikit-learn، LightGBM و C++ کار می‌کنم و ارزیابی دقیق را با درک دامنه ترکیب می‌کنم تا داده به شواهدی سودمند تبدیل شود.</p>
+          </div>
+
+          <div class="profile-points">
+            <article class="profile-point">
+              <div class="point-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg></div>
+              <div><h3>داده‌های چندبُعدی</h3><p>مهندسی ویژگی در سطح آشکارساز و بازشناسی الگوهای تُنُک.</p></div>
+            </article>
+            <article class="profile-point">
+              <div class="point-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8M14 7h7v7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div><h3>پیش‌بینی و سری‌های زمانی</h3><p>خطوط پردازش چندمقیاسی و چندافقی با اعتبارسنجیِ ایمن در برابر نشت داده.</p></div>
+            </article>
+            <article class="profile-point">
+              <div class="point-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 3 8 4v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4Z" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div><h3>خطوط پردازشِ بازتولیدپذیر</h3><p>جریان‌های کاریِ سرتاسری آموزش، اعتبارسنجی و ارزیابی مدل.</p></div>
+            </article>
+            <article class="profile-point">
+              <div class="point-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3" stroke-linecap="round"/></svg></div>
+              <div><h3>محاسبات علمی</h3><p>ابزارهای ROOT، GEANT4، Basf2 و C++ برای تحلیل داده‌های آزمایشگاهی.</p></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         مهارت‌ها
+         ============================================================ -->
+    <section id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">
+            <svg class="star" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0 L7.5 4.5 L12 6 L7.5 7.5 L6 12 L4.5 7.5 L0 6 L4.5 4.5 Z"/></svg>
+            مهارت‌های فنی
+          </div>
+          <h2 class="section-title" id="skills-title">ابزارهایی برای تبدیل داده به شواهد.</h2>
+          <p class="section-intro">نمایی دسته‌بندی‌شده از چارچوب‌ها، روش‌ها و نرم‌افزارهای علمی که در کارم به‌کار می‌روند.</p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card">
+            <div class="skill-head">
+              <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke-linecap="round"/></svg></div>
+              <h3>یادگیری ماشین و هوش مصنوعی</h3>
+            </div>
+            <div class="chips">
+              <span class="chip">پایتون</span><span class="chip">PyTorch</span><span class="chip">TensorFlow</span>
+              <span class="chip">Keras</span><span class="chip">scikit-learn</span><span class="chip">LightGBM</span>
+              <span class="chip">شبکه‌های عصبی</span><span class="chip">CNN</span><span class="chip">Autoencoder</span>
+              <span class="chip">طبقه‌بندی</span><span class="chip">رگرسیون</span><span class="chip">یادگیری جمعی</span>
+              <span class="chip">استخراج ویژگی</span><span class="chip">ارزیابی مدل</span>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-head">
+              <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 20h18M6 20V11M12 20V4M18 20v-6" stroke-linecap="round"/></svg></div>
+              <h3>علم داده و پیش‌بینی</h3>
+            </div>
+            <div class="chips">
+              <span class="chip">pandas</span><span class="chip">NumPy</span><span class="chip">SciPy</span>
+              <span class="chip">تحلیل اکتشافی</span><span class="chip">مدل‌سازی آماری</span>
+              <span class="chip">کاهش ابعاد</span><span class="chip">تحلیل سری‌های زمانی</span>
+              <span class="chip">ARIMA</span><span class="chip">پیش‌بینی چندافقی</span>
+              <span class="chip">ویژگی‌های تأخیری</span><span class="chip">آماره‌های غلتان</span>
+              <span class="chip">شاخص‌های فنی</span><span class="chip">مصورسازی داده</span>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-head">
+              <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <h3>برنامه‌نویسی و ابزارهای علمی</h3>
+            </div>
+            <div class="chips">
+              <span class="chip">C++</span><span class="chip">Julia</span><span class="chip">R</span>
+              <span class="chip">MATLAB</span><span class="chip">Bash / Shell</span>
+              <span class="chip">ROOT</span><span class="chip">GEANT4</span><span class="chip">Basf2</span>
+              <span class="chip">LHCb Moore / DaVinci / Allen</span>
+              <span class="chip">Jupyter</span><span class="chip">Git / GitHub</span><span class="chip">Simulink</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         تجربه‌ها
+         ============================================================ -->
+    <section id="experience" aria-labelledby="experience-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">
+            <svg class="star" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0 L7.5 4.5 L12 6 L7.5 7.5 L6 12 L4.5 7.5 L0 6 L4.5 4.5 Z"/></svg>
+            تجربه‌ها
+          </div>
+          <h2 class="section-title" id="experience-title">پژوهش در آزمایش‌های گوناگون.</h2>
+          <p class="section-intro">از مدل‌های شناسایی ذرات تا تضمین کیفیت و بهینه‌سازی فرآیند.</p>
+        </div>
+
+        <div class="timeline">
+          <article class="job">
+            <div class="job-top">
+              <h3>پژوهشگر یادگیری ماشین</h3>
+              <span class="job-date">۲۰۲۴ — تا کنون</span>
+            </div>
+            <div class="job-org">همکاری LHCb</div>
+            <ul>
+              <li>توسعهٔ مدل‌های یادگیری عمیق برای شناسایی ذرات، بازشناسی الگو و طبقه‌بندی با استفاده از داده‌های آشکارساز.</li>
+              <li>ساخت خطوط پردازشِ پیش‌پردازش، مهندسی ویژگی، آموزش، اعتبارسنجی و ارزیابی کارایی.</li>
+              <li>بررسی نقشه‌های انرژی کالریمری و الگوهای مکانیِ تُنُک برای محیط‌های بازسازی ذرات با توان بالا.</li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <div class="job-top">
+              <h3>پژوهشگر یادگیری ماشین — شناسایی ذرات</h3>
+              <span class="job-date">۲۰۲۲ — ۲۰۲۳</span>
+            </div>
+            <div class="job-org">کارآموزی Belle II / KEKCC</div>
+            <ul>
+              <li>توسعهٔ مدل‌های درخت تصمیم تقویت‌شده و شبکه‌های عصبی برای شناسایی ذرات باردار.</li>
+              <li>ترکیب رصدپذیرهای dE/dx، زمان پرواز و چرنکوف در چارچوب Basf2 و GEANT4.</li>
+              <li>مهندسی ویژگی، بهینه‌سازی مدل، اعتبارسنجی و تحلیل کاراییِ تطبیقی.</li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <div class="job-top">
+              <h3>پژوهشگر یادگیری ماشین — طبقه‌بندی رخداد</h3>
+              <span class="job-date">۲۰۲۰ — ۲۰۲۱</span>
+            </div>
+            <div class="job-org">ICARUS / فرمی‌لب</div>
+            <ul>
+              <li>توسعهٔ طبقه‌بندهای یادگیری ماشین برای تفکیک نوترینو از میون با استفاده از توپولوژیِ ردّ و ویژگی‌های رسوب انرژی.</li>
+              <li>تمرکز بر پس‌زنی زمینه، خلوص سیگنال و طبقه‌بندی مقاوم در داده‌های آزمایشگاهی پیچیده.</li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <div class="job-top">
+              <h3>کنترل کیفیت</h3>
+              <span class="job-date">۲۰۱۸ — ۲۰۱۹</span>
+            </div>
+            <div class="job-org">تراکو / شور لِوِل <span>· تهران، ایران</span></div>
+            <ul>
+              <li>تضمین کیفیت، پایش فرآیند، شناسایی مشکل و بهینه‌سازی فرآیند.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         پروژه‌ها
+         ============================================================ -->
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">
+            <svg class="star" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0 L7.5 4.5 L12 6 L7.5 7.5 L6 12 L4.5 7.5 L0 6 L4.5 4.5 Z"/></svg>
+            پروژه‌های منتخب
+          </div>
+          <h2 class="section-title" id="projects-title">ایده‌ها، مدل‌ها و خطوط پردازشِ عملی.</h2>
+          <p class="section-intro">کارهای کاربردی در مدل‌سازی سری‌های زمانی و داده‌های فیزیک ذرات.</p>
+        </div>
+
+        <div class="project-grid">
+          <article class="project">
+            <div class="project-meta">۲۰۲۵ — ۲۰۲۶ · سری‌های زمانی</div>
+            <h3>پیش‌بینیِ ترکیبیِ چندافقیِ رمزارز</h3>
+            <p>خطِ پردازشِ چندمقیاسی برای پیش‌بینی جفت‌ارز ADA/USDT با پایتون، pandas، NumPy، LightGBM، PyTorch و مدل‌های آماری. ویژگی‌ها شامل سیگنال‌های تأخیری، غلتان، نوسان، بازده و شاخص‌های فنی در چندین مقیاس زمانی است.</p>
+            <p>معماریِ ترکیبی، ARIMA، تقویت گرادیانی، خودرمزگذارهای پیچشی، بازنمایی‌های مبتنی بر ResNet و مدل‌های ادغامِ مخصوصِ افق را در یک چارچوب جمع می‌کند؛ همراه با هم‌ترازیِ زمانیِ ایمن در برابر نشت داده و رویه‌های سخت‌گیرانهٔ آموزش/اعتبارسنجی/آزمون.</p>
+            <div class="chips">
+              <span class="chip">ARIMA</span><span class="chip">LightGBM</span>
+              <span class="chip">PyTorch</span><span class="chip">Autoencoder</span><span class="chip">ResNet</span>
+            </div>
+            <a class="project-link" href="https://github.com/AliBavarchee/ada-gaf-fusion" target="_blank" rel="noopener noreferrer">
+              مشاهدهٔ مخزن
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 7 7 17M15 17H7V9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </article>
+
+          <article class="project">
+            <div class="project-meta">۲۰۲۴ — ۲۰۲۶ · یادگیری ماشین آشکارساز</div>
+            <h3>یادگیری عمیق برای بازشناسی الگو در آشکارساز</h3>
+            <p>رهیافت‌های یادگیری عمیق برای داده‌های چندبُعدیِ آشکارساز، با ترکیبِ معماری‌های پیچشی، استخراج ویژگی، بازشناسی الگوهای تُنُک و طبقه‌بندی برای شناسایی ذرات.</p>
+            <div class="chips">
+              <span class="chip">CNN</span><span class="chip">الگوهای تُنُک</span>
+              <span class="chip">استخراج ویژگی</span><span class="chip">طبقه‌بندی</span>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project-meta">۲۰۲۲ — ۲۰۲۴ · شناسایی ذرات</div>
+            <h3>یادگیری عمیق برای شناسایی ذرات</h3>
+            <p>چارچوبی ترکیبی از یادگیری عمیق برای بهینه‌سازیِ شناساییِ ذرات با ترکیبِ رصدپذیرهای مکملِ آشکارساز. این کار به انتشار مقاله‌ای داوری‌شده در <em>Computer Physics Communications</em> انجامید.</p>
+            <div class="chips">
+              <span class="chip">مدل ترکیبی</span><span class="chip">BDT</span>
+              <span class="chip">شبکهٔ عصبی</span><span class="chip">dE/dx · TOF · Cherenkov</span>
+            </div>
+            <a class="project-link" href="#publication">
+              مطالعهٔ مقاله
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         تحصیلات
+         ============================================================ -->
+    <section id="education" aria-labelledby="education-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">
+            <svg class="star" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0 L7.5 4.5 L12 6 L7.5 7.5 L6 12 L4.5 7.5 L0 6 L4.5 4.5 Z"/></svg>
+            تحصیلات
+          </div>
+          <h2 class="section-title" id="education-title">پایهٔ دانشگاهی.</h2>
+        </div>
+
+        <div class="education-grid">
+          <article class="education-card">
+            <div class="education-date">۲۰۱۹ — ۲۰۲۳</div>
+            <h3>کارشناسی ارشد فیزیک داده</h3>
+            <div class="education-school">دانشگاه پادوا</div>
+            <p class="education-meta">گروه فیزیک و اخترشناسی · پادوا، ایتالیا</p>
+          </article>
+          <article class="education-card">
+            <div class="education-date">۲۰۱۲ — ۲۰۱۴</div>
+            <h3>کارشناسی ارشد ذرات بنیادی و نظریهٔ میدان کوانتومی</h3>
+            <div class="education-school">دانشگاه آزاد — واحد تهران شمال</div>
+            <p class="education-meta">گروه فیزیک · تهران، ایران</p>
+          </article>
+          <article class="education-card">
+            <div class="education-date">۲۰۰۶ — ۲۰۱۲</div>
+            <h3>کارشناسی فیزیک مهندسی (پلاسما)</h3>
+            <div class="education-school">دانشگاه آزاد — واحد علوم و تحقیقات</div>
+            <p class="education-meta">مرکز پژوهش پلاسما · تهران، ایران</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         مقاله و زبان‌ها
+         ============================================================ -->
+    <section id="publication" aria-labelledby="publication-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">
+            <svg class="star" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0 L7.5 4.5 L12 6 L7.5 7.5 L6 12 L4.5 7.5 L0 6 L4.5 4.5 Z"/></svg>
+            مقاله
+          </div>
+          <h2 class="section-title" id="publication-title">پژوهشِ داوری‌شده.</h2>
+        </div>
+
+        <article class="publication">
+          <div class="publication-inner">
+            <div class="publication-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Z" stroke-linejoin="round"/>
+                <path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z" stroke-linejoin="round"/>
+                <path d="M8 7h7M8 10.5h5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="publication-journal">Computer Physics Communications · ۲۰۲۴</div>
+              <h3>مدل ترکیبی یادگیری عمیق برای بهینه‌سازیِ شناسایی ذرات</h3>
+              <p>چارچوبی ترکیبی از یادگیری عمیق برای بهینه‌سازیِ شناسایی ذرات که با ترکیبِ رصدپذیرهای مکملِ آشکارساز، کارایی تفکیک را در آزمایش‌های فیزیک انرژی‌های بالا بهبود می‌بخشد.</p>
+              <a class="btn btn-secondary" href="https://doi.org/10.1016/j.cpc.2024.109277" target="_blank" rel="noopener noreferrer">
+                مشاهدهٔ مقاله / DOI
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 7 7 17M15 17H7V9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- زبان‌ها -->
+        <div class="section-head" style="margin: 50px 0 20px;">
+          <div class="eyebrow">
+            <svg class="star" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0 L7.5 4.5 L12 6 L7.5 7.5 L6 12 L4.5 7.5 L0 6 L4.5 4.5 Z"/></svg>
+            زبان‌ها
+          </div>
+          <h2 class="section-title" style="font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 0;">ارتباط.</h2>
+        </div>
+        <div class="languages">
+          <div class="language"><strong>فارسی</strong><span>زبان مادری</span></div>
+          <div class="language"><strong>انگلیسی</strong><span>مسلط · گفتار و نوشتار</span></div>
+          <div class="language"><strong>ایتالیایی</strong><span>گفتار پایه · نوشتار خوب</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         تماس
+         ============================================================ -->
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact-panel">
+          <div>
+            <div class="eyebrow" style="margin-bottom: 14px;">
+              <svg class="star" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0 L7.5 4.5 L12 6 L7.5 7.5 L6 12 L4.5 7.5 L0 6 L4.5 4.5 Z"/></svg>
+              تماس
+            </div>
+            <h2 id="contact-title">بیایید چیزی سودمند بسازیم.</h2>
+            <p>آمادهٔ همکاری در حوزه‌های یادگیری ماشین، علم داده و محاسبات علمی هستم.</p>
+          </div>
+          <div class="contact-items">
+            <a class="contact-item" href="mailto:ali.bavarchee@cern.ch">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="contact-copy"><span class="contact-label">ایمیل</span><span class="contact-value">ali.bavarchee@cern.ch</span></span>
+            </a>
+            <a class="contact-item" href="tel:+989126842742">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1.1 1A16 16 0 0 1 4 5.1 1 1 0 0 1 5 4Z" stroke-linejoin="round"/></svg>
+              <span class="contact-copy"><span class="contact-label">همراه · ایران</span><span class="contact-value">‎+۹۸ ۹۱۲ ۶۸۴ ۲۷۴۲</span></span>
+            </a>
+            <a class="contact-item" href="tel:+393513238388">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1.1 1A16 16 0 0 1 4 5.1 1 1 0 0 1 5 4Z" stroke-linejoin="round"/></svg>
+              <span class="contact-copy"><span class="contact-label">همراه · ایتالیا</span><span class="contact-value">‎+۳۹ ۳۵۱ ۳۲۳ ۸۳۸۸</span></span>
+            </a>
+            <div class="contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <span class="contact-copy"><span class="contact-label">محل سکونت</span><span class="contact-value rtl">تهران، ایران</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       پاورقی
+       ============================================================ -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-inner">
+        <a class="footer-brand" href="#home">
+          <img src="Ali_logo.png" alt="" width="38" height="38">
+          <span>علی باورچی · فیزیک‌دان داده و مهندس یادگیری ماشین</span>
+        </a>
+        <nav class="footer-links" aria-label="پیوندهای پاورقی">
+          <a href="https://github.com/AliBavarchee" target="_blank" rel="noopener noreferrer">گیت‌هاب</a>
+          <a href="https://linkedin.com/in/ali-bavarchee" target="_blank" rel="noopener noreferrer">لینکدین</a>
+          <a href="https://orcid.org/0000-0001-7880-4525" target="_blank" rel="noopener noreferrer">اورسید</a>
+          <a href="https://inspirehep.net/authors/3199823" target="_blank" rel="noopener noreferrer">INSPIRE-HEP</a>
+          <a href="mailto:ali.bavarchee@cern.ch">ایمیل</a>
+        </nav>
+      </div>
+      <p class="copyright">
+        <span class="star" aria-hidden="true"></span>
+        © <span id="year"></span> علی باورچی. ساخته‌شده حول پژوهش، بازتولیدپذیری و مدل‌های سودمند.
+        <span class="star" aria-hidden="true"></span>
+      </p>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="بازگشت به بالا">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <script>
+    (() => {
+      const header   = document.getElementById('siteHeader');
+      const progress = document.getElementById('progress');
+      const toTop    = document.getElementById('toTop');
+      const toggle   = document.getElementById('menuToggle');
+      const nav      = document.getElementById('navLinks');
+      const navItems = [...nav.querySelectorAll('a[href^="#"]')];
+      const sections = [...document.querySelectorAll('main section[id]')];
+      let scrollQueued = false;
+
+      const updateScrollUI = () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.width = `${maxScroll > 0 ? (scrollTop / maxScroll) * 100 : 0}%`;
+        header.classList.toggle('scrolled', scrollTop > 12);
+        toTop.classList.toggle('show', scrollTop > 520);
+        scrollQueued = false;
+      };
+      window.addEventListener('scroll', () => {
+        if (!scrollQueued) {
+          window.requestAnimationFrame(updateScrollUI);
+          scrollQueued = true;
+        }
+      }, { passive: true });
+      window.addEventListener('resize', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      const closeMenu = () => {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'باز کردن منو');
+      };
+      toggle.addEventListener('click', () => {
+        const isOpen = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        toggle.setAttribute('aria-label', isOpen ? 'بستن منو' : 'باز کردن منو');
+      });
+      navItems.forEach(link => link.addEventListener('click', closeMenu));
+      document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
+      document.addEventListener('click', event => {
+        if (nav.classList.contains('open') && !nav.contains(event.target) && !toggle.contains(event.target)) closeMenu();
+      });
+
+      if ('IntersectionObserver' in window) {
+        const sectionObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            navItems.forEach(link => {
+              const matches = link.getAttribute('href') === `#${entry.target.id}`;
+              link.classList.toggle('active', matches);
+              if (matches) link.setAttribute('aria-current', 'location');
+              else link.removeAttribute('aria-current');
+            });
+          });
+        }, { rootMargin: '-30% 0px -60% 0px', threshold: 0 });
+        sections.forEach(section => sectionObserver.observe(section));
+      }
+
+      toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      // سال شمسی خورشیدی برای پاورقی (اختیاری)
+      const yearEl = document.getElementById('year');
+      const now = new Date();
+      const gy = now.getFullYear();
+      // تبدیل تقریبی میلادی به شمسی
+      const g2j = (gy) => {
+        const g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+        let jy = (gy <= 1600) ? 0 : 979;
+        gy -= (gy <= 1600) ? 621 : 1600;
+        const gm = now.getMonth() + 1;
+        const gd = now.getDate();
+        let days = (365 * gy) + Math.floor((gy + 3) / 4) - Math.floor((gy + 99) / 100) + Math.floor((gy + 399) / 400) - 80 + gd + g_d_m[gm - 1];
+        jy += 33 * Math.floor(days / 12053);
+        days %= 12053;
+        jy += 4 * Math.floor(days / 1461);
+        days %= 1461;
+        if (days > 365) { jy += Math.floor((days - 1) / 365); days = (days - 1) % 365; }
+        return jy;
+      };
+      const jy = g2j(gy);
+      const toPersian = (n) => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[+d]);
+      if (yearEl) yearEl.textContent = toPersian(jy);
+    })();
+  </script>
+</body>
+</html>
